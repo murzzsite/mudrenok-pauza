@@ -186,7 +186,7 @@ const steps = [
     "buttons": [
       {
         "text": "Скачать PDF",
-        "url": "https://guide-generator.leestygpt.workers.dev/g/mudrenok-samotsennost.pdf"
+        "url": "./mudrenok-samotsennost.pdf"
       },
       {
         "text": "Написать Ольге в ВК",
@@ -213,7 +213,7 @@ const steps = [
     "buttons": [
       {
         "text": "Скачать PDF",
-        "url": "https://guide-generator.leestygpt.workers.dev/g/mudrenok-samotsennost.pdf"
+        "url": "./mudrenok-samotsennost.pdf"
       },
       {
         "text": "Написать Ольге в ВК",
@@ -240,7 +240,7 @@ const steps = [
     "buttons": [
       {
         "text": "Скачать PDF",
-        "url": "https://guide-generator.leestygpt.workers.dev/g/mudrenok-samotsennost.pdf"
+        "url": "./mudrenok-samotsennost.pdf"
       },
       {
         "text": "Написать Ольге в ВК",
@@ -267,7 +267,7 @@ const steps = [
     "buttons": [
       {
         "text": "Скачать PDF",
-        "url": "https://guide-generator.leestygpt.workers.dev/g/mudrenok-samotsennost.pdf"
+        "url": "./mudrenok-samotsennost.pdf"
       },
       {
         "text": "Написать Ольге в ВК",
@@ -323,6 +323,14 @@ document.querySelector('#back').addEventListener('click', () => {
     showStep(historyIds.pop());
   } else {
     dialog.hidden = true;
+    if (location.hash === '#dialog') history.replaceState(null, '', location.pathname + location.search);
     document.querySelector('#begin').focus();
   }
 });
+
+// Open the first question directly when the visitor follows the quiz link.
+function openLinkedQuiz() {
+  if (location.hash === '#dialog' && dialog.hidden) begin();
+}
+window.addEventListener('hashchange', openLinkedQuiz);
+openLinkedQuiz();
